@@ -1,0 +1,3 @@
+rootProject.name = 'Temlob'
+include 'temlob-dtos'
+include 'temlob-beans'

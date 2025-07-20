@@ -1,0 +1,86 @@
+buildscript {
+    ext {
+        springBootVersion = '2.5.4'
+        openFeignVersion = '11.1'
+    }
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+        classpath "org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:2.8"
+    }
+}
+
+plugins {
+    id 'jacoco'
+    id 'org.sonarqube' version '2.8'
+    id 'java'
+    id 'java-library'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'org.springframework.boot' version '2.5.4'
+}
+
+
+
+group 'com.temlob'
+version '1.0-SNAPSHOT'
+
+ext {
+    springBootVersion = '2.5.4'
+    openFeignVersion = '11.1'
+    coreServiceVersion = "${coreservice}"
+    mongoSupportVersion = "${mongosupport}"
+    dynamoSupportVersion = "${dynamosupport}"
+    storageSupportVersion = "${storagesupport}"
+    awsSdkVersion = "${awsSdkVersion}"
+    libVersion = "0.0.44-SNAPSHOT"
+}
+
+ext['awsjavasdk.version'] = "1.12.91"
+
+jar {
+    enabled = false
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+compileJava {
+    options.compilerArgs = [
+            '-Amapstruct.defaultComponentModel=spring'
+    ]
+}
+
+dependencies {
+    api project(':temlob-beans')
+    api project(':temlob-dtos')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    compileOnly 'org.projectlombok:lombok:1.18.12'
+    annotationProcessor 'org.projectlombok:lombok:1.18.12'
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    api group: 'io.projectreactor', name: 'reactor-core', version: "${reactorCoreVersion}"
+    api group: 'io.projectreactor.netty', name: 'reactor-netty-core', version: "${reactorNettyCoreVersion}"
+    api group: 'io.projectreactor.netty', name: 'reactor-netty-http', version: "${reactorNettyHttpVersion}"
+    api group: 'io.netty', name: 'netty-handler', version: "${nettyHandlerVersion}"
+    api group: 'com.fasterxml.jackson.datatype', name: 'jackson-datatype-jsr310', version: "${jacksonDatatypeJsr310Version}"
+    api group: 'com.fasterxml.jackson.dataformat', name: 'jackson-dataformat-xml', version: "${jacksonDataformatXmlVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: "${jacksonAnnotationsVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: "${jacksonCoreVersion}"
+    api group: 'com.fasterxml.jackson.datatype', name: 'jackson-datatype-joda', version: "${jacksonDatatypeJodaVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: "${jacksonDatabindVersion}"
+    api("org.springframework.cloud:spring-cloud-starter-loadbalancer")
+}
+
+dependencyManagement {
+    imports {
+        mavenBom 'com.amazonaws:aws-java-sdk-bom:1.12.91'
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:2020.0.4"
+        mavenBom("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    }
+}
