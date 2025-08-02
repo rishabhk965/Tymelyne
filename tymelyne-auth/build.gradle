@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'jacoco'
+    id 'maven-publish'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+}
+
+ext {
+    springBootVersion = '2.5.4'
+}
+
+group = 'com.tymelyne'
+version = '1.0-SNAPSHOT'
+
+ext.moduleClassPath = { moduleName ->
+    def classOutputDirConst = "/classes/java/main"
+    return "${project(":${moduleName}").buildDir}${classOutputDirConst}"
+}
+ext.moduleSourcePath = { moduleName ->
+    def sourceDirConst = "/src/main/java"
+    return "${project(":${moduleName}").projectDir}${sourceDirConst}"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Internal dependencies
+    api project(':tymelyne-beans')
+    api project(':tymelyne-dtos')
+    
+    // Spring Boot dependencies
+    api 'org.springframework.boot:spring-boot-starter-web'
+    api 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    api 'org.springframework.boot:spring-boot-starter-security'
+    api 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // JWT dependencies
+    api 'io.jsonwebtoken:jjwt-api:0.11.5'
+    api 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    api 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+    
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.20'
+    annotationProcessor 'org.projectlombok:lombok:1.18.20'
+    
+    // Jackson dependencies
+    api group: 'com.fasterxml.jackson.datatype', name: 'jackson-datatype-jsr310', version: "${jacksonDatatypeJsr310Version}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-annotations', version: "${jacksonAnnotationsVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-core', version: "${jacksonCoreVersion}"
+    api group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: "${jacksonDatabindVersion}"
+    
+    // Test dependencies
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:2020.0.4"
+        mavenBom("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    }
+}
+
+test {
+    useJUnitPlatform()
+}

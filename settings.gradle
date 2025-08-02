@@ -1,3 +1,4 @@
-rootProject.name = 'Temlob'
-include 'temlob-dtos'
-include 'temlob-beans'
+rootProject.name = 'Tymelyne'
+include 'tymelyne-dtos'
+include 'tymelyne-beans'
+include 'tymelyne-auth'
