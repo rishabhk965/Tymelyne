@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.tymelyne.beans.batches.Classroom;
-import com.tymelyne.dtos.UserDto;
 import com.tymelyne.dtos.batches.ClassroomCreationDto;
 import com.tymelyne.dtos.batches.ClassroomDto;
 import com.tymelyne.dtos.batches.ClassroomUpdationDto;
 import com.tymelyne.dtos.members.ClassroomMemberDto;
 import com.tymelyne.dtos.searchDtos.ClassroomSearchCriteria;
+import com.tymelyne.dtos.users.UserDto;
 
 public class ClassroomManagementService {
 

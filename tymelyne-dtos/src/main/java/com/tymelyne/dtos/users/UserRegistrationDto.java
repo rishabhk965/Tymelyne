@@ -1,4 +1,4 @@
-package com.tymelyne.dtos;
+package com.tymelyne.dtos.users;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tymelyne.beans.enums.UserRole;
@@ -26,10 +26,11 @@ public class UserRegistrationDto {
     @Email(message = "Email should be valid")
     private String email;
 
-    @JsonProperty("name")
-    @NotBlank(message = "Name is required")
-    @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
-    private String name;
+    @NotBlank(message = "First name is required")
+    @Size(min = 2, max = 100, message = "First name must be between 2 and 100 characters")
+    private String firstName;
+    @Size(min = 2, max = 100, message = "Last name must be between 2 and 100 characters")
+    private String lastName;
 
     @JsonProperty("phoneNumber")
     @NotBlank(message = "Phone number is required")

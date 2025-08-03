@@ -2,8 +2,8 @@ package com.tymelyne.dtos.content;
 
 import java.time.LocalDateTime;
 
-import com.tymelyne.dtos.UserDto;
-import com.tymelyne.dtos.enums.ContentTypeDto;
+import com.tymelyne.beans.enums.ContentType;
+import com.tymelyne.dtos.users.UserDto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,6 +21,6 @@ public class ClassroomContentDto {
     private UserDto author;
     private String title;
     private LocalDateTime createdDate;
-    private ContentTypeDto contentType;
+    private ContentType contentType;
     private Boolean isVisible;
 }

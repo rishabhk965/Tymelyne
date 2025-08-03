@@ -1,6 +1,6 @@
 package com.tymelyne.dtos;
 
-import com.tymelyne.dtos.enums.UserRoleDto;
+import com.tymelyne.beans.enums.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +18,7 @@ public class UserRoleSessionDto {
 
     private String id;
     private String userId;
-    private UserRoleDto role;
+    private UserRole role;
     private boolean isCurrentSession;
     private LocalDateTime firstAccessedAt;
     private LocalDateTime lastAccessedAt;

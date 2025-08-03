@@ -1,8 +1,8 @@
-package com.tymelyne.dtos;
+package com.tymelyne.dtos.users;
 
 import java.util.List;
 
-import com.tymelyne.dtos.enums.UserRoleDto;
+import com.tymelyne.beans.enums.UserRole;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,10 +20,11 @@ public class UserDto {
     private String firstName;
     private String lastName;
     private String phoneNumber;
+    private boolean verified;
     private boolean isActive;
     private long createdAt;
     private long updatedAt;
     private Long lastLoginAt;
     private List<String> memberIds;
-    private UserRoleDto userRole;
+    private UserRole userRole;
 }

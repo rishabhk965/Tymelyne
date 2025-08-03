@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 public class UserAuthDto {
 
     private String id;
-    private String userId;
+    private String email;
     private String passwordHash;
     private String salt;
     private int failedLoginAttempts;

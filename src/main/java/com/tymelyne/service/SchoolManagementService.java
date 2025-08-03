@@ -2,15 +2,21 @@ package com.tymelyne.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
+import com.tymelyne.beans.User;
 import com.tymelyne.beans.institutes.School;
-import com.tymelyne.dtos.UserDto;
 import com.tymelyne.dtos.batches.ClassroomDto;
 import com.tymelyne.dtos.institutes.SchoolCreationDto;
 import com.tymelyne.dtos.institutes.SchoolDto;
+import com.tymelyne.dtos.institutes.SchoolJoiningDto;
 import com.tymelyne.dtos.institutes.SchoolUpdationDto;
 import com.tymelyne.dtos.searchDtos.InstituteSearchCriteria;
+import com.tymelyne.dtos.users.UserDto;
+import com.tymelyne.repository.mysql.SchoolRepository;
+import com.tymelyne.repository.mysql.UserRepository;
+import com.tymelyne.transformer.institutes.SchoolTransformer;
 
 import org.springframework.stereotype.Service;
 
@@ -20,16 +26,28 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SchoolManagementService {
 
-    public SchoolDto createSchool(SchoolCreationDto schoolCreationDto) {
+    private final SchoolRepository schoolRepository;
+    private final SchoolTransformer schoolTransformer;
+    private final UserRepository userRepository;
+
+    public SchoolDto createSchool(String userId, SchoolCreationDto schoolCreationDto) {
         validateSchoolCreationRequest(schoolCreationDto);
-        School school = createNewSchool(schoolCreationDto);
+        School school = createNewSchool(userId, schoolCreationDto);
         authenticateCreatedSchool(school);
-        SchoolDto schoolDto = convertToSchoolDto(school);
-        return schoolDto;
+        return convertToSchoolDto(school);
     }
 
-    public List<ClassroomDto> joinSchool(String schoolId, UserDto user) {
-        //TODO : Join School
+    public List<ClassroomDto> joinSchool(String userId, SchoolJoiningDto schoolJoiningDto) {
+        Optional<User> userOptional = userRepository.findById(userId);
+        Optional<School> schoolOptional = schoolRepository.findById(schoolJoiningDto.getSchoolId());
+        if(userOptional.isPresent() && schoolOptional.isPresent()) {
+            User user = userOptional.get();
+            School school = schoolOptional.get();
+            createSchoolMember(user, school);
+
+        } else {
+            throw new IllegalArgumentException("User or School not found");
+        }
         return new ArrayList<>();
     }
 
@@ -57,12 +75,16 @@ public class SchoolManagementService {
         if (schoolCreationDto == null) {
             throw new IllegalArgumentException("schoolCreationDto is null");
         }
+        if(schoolCreationDto.getName() == null) {
+            throw new IllegalArgumentException("schoolName is null");
+        }
         //TODO : Validations on School creation
     }
 
-    private School createNewSchool(SchoolCreationDto schoolCreationDto) {
-        //TODO : Create new School
-        return new School();
+    private School createNewSchool(String userId, SchoolCreationDto schoolCreationDto) {
+        School school = schoolTransformer.getNewSchoolFromCreationRequest(userId, schoolCreationDto);
+        schoolRepository.save(school);
+        return school;
     }
 
     private void authenticateCreatedSchool(School school) {

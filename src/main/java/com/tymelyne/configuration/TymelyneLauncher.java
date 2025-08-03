@@ -26,7 +26,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 @EnableAsync
 public class TymelyneLauncher {
     private static final String CLUSTER_TYPE = System.getenv("CLUSTER_TYPE");
-    private static final String APP_ROOT = System.getenv("tymelyne");
+    private static final String APP_ROOT = "tymelyne";
 
     public static void main(String[] args) {
         SpringApplication springApplication = new SpringApplication(TymelyneLauncher.class);

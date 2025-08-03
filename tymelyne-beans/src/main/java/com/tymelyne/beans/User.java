@@ -25,6 +25,7 @@ public class User {
     private String firstName;
     private String lastName;
     private String phoneNumber;
+    private boolean verified;
     private boolean isActive;
     private long createdAt;
     private long updatedAt;

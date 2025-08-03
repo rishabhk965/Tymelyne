@@ -6,7 +6,8 @@ import com.tymelyne.beans.users.Alumni;
 import com.tymelyne.beans.users.Principal;
 import com.tymelyne.beans.users.Student;
 import com.tymelyne.beans.users.Teacher;
-import com.tymelyne.dtos.UserRegistrationDto;
+import com.tymelyne.dtos.users.UserRegistrationDto;
+
 import org.springframework.stereotype.Component;
 
 /**
